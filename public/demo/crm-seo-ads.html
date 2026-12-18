@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Demo — CRM, SEO &amp; Google Ads · Emil Mammadov</title>
+<style>
+  @font-face { font-family: 'Kanit'; font-weight: 400; font-display: swap; src: url('./fonts/kanit-latin-400-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'Kanit'; font-weight: 500; font-display: swap; src: url('./fonts/kanit-latin-500-normal.woff2') format('woff2'); }
+  @font-face { font-family: 'Kanit'; font-weight: 600; font-display: swap; src: url('./fonts/kanit-latin-600-normal.woff2') format('woff2'); }
+
+  :root {
+    --text: #D7E2EA;
+    --muted: rgba(215, 226, 234, .55);
+    --line: rgba(215, 226, 234, .12);
+    --card: rgba(255, 255, 255, .035);
+    --green: #5BE49B;
+    --red: #FF6B6B;
+    --grad: linear-gradient(123deg, #18011F 7%, #B600A8 37%, #7621B0 72%, #BE4C00 100%);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    min-height: 100vh; font-family: 'Kanit', system-ui, sans-serif; color: var(--text);
+    background: radial-gradient(110% 70% at 100% 0%, #2a0d33 0%, #121317 45%, #0C0C0C 100%) fixed, #0C0C0C;
+  }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 20px 20px 60px; }
+  header { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between; margin-bottom: 22px; }
+  .back { display: inline-flex; align-items: center; gap: 8px; border: 2px solid var(--text); border-radius: 999px; padding: 9px 20px; text-transform: uppercase; letter-spacing: .14em; font-size: 13px; font-weight: 500; transition: background .2s; }
+  .back:hover { background: rgba(215, 226, 234, .1); }
+  .badge { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); border: 1px dashed var(--line); border-radius: 999px; padding: 6px 14px; }
+
+  .tabs { display: inline-flex; gap: 6px; padding: 6px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); margin-bottom: 22px; flex-wrap: wrap; }
+  .tab { border: 0; background: transparent; border-radius: 999px; padding: 10px 20px; font-weight: 500; font-size: 15px; color: var(--muted); transition: color .2s; }
+  .tab:hover { color: var(--text); }
+  .tab.on { background: var(--grad); color: #fff; outline: 2px solid #fff; outline-offset: -3px; }
+
+  .view { display: none; animation: fade .35s ease; }
+  .view.on { display: block; }
+  @keyframes fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+  .eyebrow { font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+  h1 { font-size: clamp(28px, 4vw, 42px); font-weight: 600; line-height: 1.1; margin: 4px 0 20px; }
+  .gtext { background: linear-gradient(90deg, #E04BD8, #9B5CFF 55%, #FF8A3D); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 22px; }
+  .grid { display: grid; gap: 14px; }
+  .kpis { grid-template-columns: repeat(4, 1fr); margin-bottom: 14px; }
+  .kpi { padding: 18px 20px; }
+  .kpi .k { font-size: 14px; color: var(--muted); }
+  .kpi .v { font-size: clamp(26px, 3vw, 34px); font-weight: 600; }
+  .kpi .d { font-size: 14px; color: var(--green); }
+  .kpi.hl { background: var(--grad); border: 0; color: #fff; outline: 2px solid #fff; outline-offset: -3px; }
+  .kpi.hl .k, .kpi.hl .d { color: rgba(255, 255, 255, .88); }
+  .two { grid-template-columns: 1.5fr 1fr; margin-bottom: 14px; }
+  .panel { padding: 20px; }
+  .panel-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; font-weight: 500; font-size: 18px; }
+  .panel-head small { font-weight: 400; font-size: 14px; color: var(--muted); }
+
+  .bars { display: flex; align-items: flex-end; gap: 10px; height: 220px; }
+  .bar { flex: 1; border-radius: 8px; background: linear-gradient(#C33BD6, #6A24B0); position: relative; transition: height .6s cubic-bezier(.2, .8, .2, 1); }
+  .bar:last-child { background: #FF8A3D; }
+  .bar:hover::after { content: attr(data-v); position: absolute; bottom: calc(100% + 6px); left: 50%; transform: translateX(-50%); font-size: 12px; background: #0C0C0C; border: 1px solid var(--line); border-radius: 8px; padding: 2px 8px; white-space: nowrap; }
+  .months { display: flex; gap: 10px; margin-top: 8px; font-size: 12px; color: var(--muted); }
+  .months span { flex: 1; text-align: center; }
+
+  .stage { margin-bottom: 14px; }
+  .stage-top { display: flex; justify-content: space-between; font-size: 15px; }
+  .track { height: 10px; border-radius: 9px; background: rgba(255, 255, 255, .07); margin-top: 7px; overflow: hidden; }
+  .fill { height: 100%; border-radius: 9px; background: var(--grad); width: 0; transition: width .8s cubic-bezier(.2, .8, .2, 1); }
+
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; min-width: 560px; }
+  th, td { text-align: left; padding: 13px 16px; font-weight: 400; white-space: nowrap; }
+  th { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  tbody tr { border-top: 1px solid rgba(215, 226, 234, .08); transition: background .2s; }
+  tbody tr:hover { background: rgba(255, 255, 255, .03); }
+  .pill { display: inline-block; border-radius: 999px; padding: 3px 12px; font-size: 13px; }
+  .p-proposal { background: rgba(182, 0, 168, .18); color: #F08BEA; }
+  .p-won { background: rgba(91, 228, 155, .14); color: var(--green); }
+  .p-neg { background: rgba(255, 138, 61, .15); color: #FFA866; }
+  .p-qual { background: rgba(155, 92, 255, .16); color: #BFA0FF; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; margin-right: 8px; }
+  .up { color: var(--green); }
+  .filters { display: flex; gap: 8px; flex-wrap: wrap; }
+  .chip { border: 1px solid var(--line); background: transparent; border-radius: 999px; padding: 5px 14px; font-size: 13px; color: var(--muted); }
+  .chip.on { color: #0C0C0C; background: var(--text); border-color: var(--text); }
+  .switch { width: 42px; height: 24px; border-radius: 999px; border: 0; background: rgba(255, 255, 255, .15); position: relative; transition: background .2s; }
+  .switch::after { content: ''; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; transition: transform .2s; }
+  .switch.on { background: var(--green); }
+  .switch.on::after { transform: translateX(18px); }
+  svg { display: block; width: 100%; }
+  .note { margin-top: 26px; font-size: 13px; color: var(--muted); text-align: center; }
+
+  @media (max-width: 900px) {
+    .kpis { grid-template-columns: repeat(2, 1fr); }
+    .two { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="back" href="/#projects">← Back to portfolio</a>
+    <span class="badge">Demo · sample data</span>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab on" data-view="crm" role="tab">CRM Panel</button>
+    <button class="tab" data-view="seo" role="tab">SEO</button>
+    <button class="tab" data-view="ads" role="tab">Google Ads</button>
+  </nav>
+
+  <!-- CRM -->
+  <section class="view on" id="crm">
+    <div class="eyebrow">CRM Panel Management</div>
+    <h1>Sales overview</h1>
+    <div class="grid kpis">
+      <div class="card kpi"><div class="k">New leads</div><div class="v">1,284</div><div class="d">▲ 18.2%</div></div>
+      <div class="card kpi"><div class="k">Open deals</div><div class="v">326</div><div class="d">▲ 6.4%</div></div>
+      <div class="card kpi"><div class="k">Win rate</div><div class="v">42%</div><div class="d">▲ 3.1%</div></div>
+      <div class="card kpi hl"><div class="k">Revenue</div><div class="v">$84.5K</div><div class="d">▲ 24.8%</div></div>
+    </div>
+    <div class="grid two">
+      <div class="card panel">
+        <div class="panel-head">Revenue by month <small>2026 · hover a bar</small></div>
+        <div class="bars" id="bars"></div>
+        <div class="months" id="months"></div>
+      </div>
+      <div class="card panel">
+        <div class="panel-head">Pipeline</div>
+        <div id="pipeline"></div>
+      </div>
+    </div>
+    <div class="card panel">
+      <div class="panel-head">Leads
+        <div class="filters" id="leadFilters">
+          <button class="chip on" data-f="all">All</button>
+          <button class="chip" data-f="Google Ads">Google Ads</button>
+          <button class="chip" data-f="SEO">SEO</button>
+          <button class="chip" data-f="Referral">Referral</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Lead</th><th>Source</th><th>Stage</th><th>Value</th><th>Owner</th></tr></thead>
+          <tbody id="leads"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEO -->
+  <section class="view" id="seo">
+    <div class="eyebrow">SEO Optimization</div>
+    <h1>Organic growth <span class="gtext">+186%</span></h1>
+    <div class="grid kpis">
+      <div class="card kpi"><div class="k">Organic visits</div><div class="v">48.2K</div><div class="d">▲ 186%</div></div>
+      <div class="card kpi"><div class="k">Top-3 keywords</div><div class="v">48</div><div class="d">▲ 31</div></div>
+      <div class="card kpi"><div class="k">Page speed</div><div class="v">98</div><div class="d">Core Web Vitals ✓</div></div>
+      <div class="card kpi hl"><div class="k">Leads from search</div><div class="v">612</div><div class="d">▲ 140%</div></div>
+    </div>
+    <div class="grid two">
+      <div class="card panel">
+        <div class="panel-head">Organic traffic <small>Last 12 months</small></div>
+        <svg viewBox="0 0 600 300" preserveAspectRatio="none" style="height:280px">
+          <defs>
+            <linearGradient id="area" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B600A8" stop-opacity=".55"/><stop offset="1" stop-color="#B600A8" stop-opacity="0"/></linearGradient>
+            <linearGradient id="line" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9B5CFF"/><stop offset=".6" stop-color="#E04BD8"/><stop offset="1" stop-color="#FF8A3D"/></linearGradient>
+          </defs>
+          <g stroke="rgba(215,226,234,.08)"><line x1="0" y1="60" x2="600" y2="60"/><line x1="0" y1="140" x2="600" y2="140"/><line x1="0" y1="220" x2="600" y2="220"/></g>
+          <path d="M0 270 C50 266 80 252 110 248 S170 240 200 226 S260 204 300 190 S360 160 400 140 S470 100 510 74 S570 30 600 16 L600 300 L0 300 Z" fill="url(#area)"/>
+          <path class="draw" d="M0 270 C50 266 80 252 110 248 S170 240 200 226 S260 204 300 190 S360 160 400 140 S470 100 510 74 S570 30 600 16" fill="none" stroke="url(#line)" stroke-width="5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="card panel">
+        <div class="panel-head">Keyword positions</div>
+        <div class="table-wrap">
+          <table style="min-width:0">
+            <thead><tr><th>Keyword</th><th>Pos.</th><th>Change</th></tr></thead>
+            <tbody>
+              <tr><td>web development baku</td><td><b>1</b></td><td class="up">▲ 14</td></tr>
+              <tr><td>qr menu restaurant</td><td><b>2</b></td><td class="up">▲ 9</td></tr>
+              <tr><td>crm panel azerbaijan</td><td><b>3</b></td><td class="up">▲ 21</td></tr>
+              <tr><td>online ordering website</td><td><b>4</b></td><td class="up">▲ 7</td></tr>
+              <tr><td>corporate website design</td><td><b>5</b></td><td class="up">▲ 12</td></tr>
+              <tr><td>e-commerce development</td><td><b>7</b></td><td class="up">▲ 5</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="card panel">
+      <div class="panel-head">Technical SEO checklist</div>
+      <div id="checklist" class="grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px"></div>
+    </div>
+  </section>
+
+  <!-- Google Ads -->
+  <section class="view" id="ads">
+    <div class="eyebrow">Google Ads Management</div>
+    <h1>Campaign performance</h1>
+    <div class="grid kpis">
+      <div class="card kpi"><div class="k">Clicks</div><div class="v">24.6K</div><div class="d">▲ 32%</div></div>
+      <div class="card kpi"><div class="k">CTR</div><div class="v">7.8%</div><div class="d">▲ 2.1%</div></div>
+      <div class="card kpi"><div class="k">Avg. CPC</div><div class="v">$0.21</div><div class="d">▼ 18%</div></div>
+      <div class="card kpi hl"><div class="k">Conversions</div><div class="v" id="conv">1,932</div><div class="d">ROAS 5.4×</div></div>
+    </div>
+    <div class="grid two">
+      <div class="card panel">
+        <div class="panel-head">Clicks vs conversions
+          <small><span class="dot" style="background:#C33BD6"></span>Clicks &nbsp; <span class="dot" style="background:#FF8A3D"></span>Conversions</small>
+        </div>
+        <svg viewBox="0 0 640 300" preserveAspectRatio="none" style="height:280px">
+          <g stroke="rgba(215,226,234,.08)"><line x1="0" y1="50" x2="640" y2="50"/><line x1="0" y1="125" x2="640" y2="125"/><line x1="0" y1="200" x2="640" y2="200"/><line x1="0" y1="275" x2="640" y2="275"/></g>
+          <path class="draw" d="M0 230 L58 210 L116 220 L174 180 L232 190 L290 150 L348 160 L406 120 L464 110 L522 80 L580 70 L640 40" fill="none" stroke="#C33BD6" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+          <path class="draw" d="M0 262 L58 255 L116 258 L174 240 L232 244 L290 226 L348 222 L406 204 L464 198 L522 176 L580 170 L640 150" fill="none" stroke="#FF8A3D" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="card panel">
+        <div class="panel-head">Campaigns <small>toggle to pause</small></div>
+        <div class="table-wrap">
+          <table style="min-width:0">
+            <thead><tr><th>Campaign</th><th>Budget</th><th>Conv.</th><th></th></tr></thead>
+            <tbody id="campaigns"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <p class="note">Interactive demo with sample data — built by Emil Mammadov.</p>
+</div>
+
+<script>
+  // Tabs
+  const tabs = document.querySelectorAll('.tab');
+  function openView(id) {
+    tabs.forEach(t => t.classList.toggle('on', t.dataset.view === id));
+    document.querySelectorAll('.view').forEach(v => v.classList.toggle('on', v.id === id));
+    animate(document.getElementById(id));
+    history.replaceState(null, '', '#' + id);
+  }
+  tabs.forEach(t => t.addEventListener('click', () => openView(t.dataset.view)));
+
+  // Draw-in animation for charts and progress bars
+  function animate(root) {
+    root.querySelectorAll('.draw').forEach(p => {
+      const len = p.getTotalLength();
+      p.style.transition = 'none';
+      p.style.strokeDasharray = len;
+      p.style.strokeDashoffset = len;
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        p.style.transition = 'stroke-dashoffset 1.2s cubic-bezier(.2,.8,.2,1)';
+        p.style.strokeDashoffset = 0;
+      }));
+    });
+    root.querySelectorAll('.bar').forEach(b => { b.style.height = '0'; requestAnimationFrame(() => requestAnimationFrame(() => { b.style.height = b.dataset.h + '%'; })); });
+    root.querySelectorAll('.fill').forEach(f => { f.style.width = '0'; requestAnimationFrame(() => requestAnimationFrame(() => { f.style.width = f.dataset.w + '%'; })); });
+  }
+
+  // CRM: revenue bars
+  const revenue = [4.1, 5.0, 3.6, 5.6, 5.2, 6.4, 5.9, 7.0, 6.6, 7.7, 7.4, 8.5];
+  const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const max = Math.max(...revenue);
+  document.getElementById('bars').innerHTML = revenue.map(v => `<div class="bar" data-h="${(v / max * 100).toFixed(1)}" data-v="$${v}K"></div>`).join('');
+  document.getElementById('months').innerHTML = months.map(m => `<span>${m}</span>`).join('');
+
+  // CRM: pipeline
+  const stages = [['New', 412, 92], ['Qualified', 268, 68], ['Proposal', 143, 46], ['Negotiation', 71, 28], ['Won', 54, 20]];
+  document.getElementById('pipeline').innerHTML = stages.map(([n, c, w]) =>
+    `<div class="stage"><div class="stage-top"><span>${n}</span><span style="color:var(--muted)">${c}</span></div><div class="track"><div class="fill" data-w="${w}" ${n === 'Won' ? 'style="background:var(--green)"' : ''}></div></div></div>`).join('');
+
+  // CRM: leads with source filter
+  const leads = [
+    ['Retail chain — Baku', 'Google Ads', 'Proposal', '$12,400', 'E. M.'],
+    ['Logistics company', 'SEO', 'Won', '$8,900', 'A. K.'],
+    ['Restaurant group', 'Referral', 'Negotiation', '$6,250', 'E. M.'],
+    ['Interior studio', 'Google Ads', 'Qualified', '$4,700', 'N. H.'],
+    ['Cinema network', 'SEO', 'Won', '$3,900', 'A. K.'],
+    ['Coffee shop', 'Google Ads', 'Proposal', '$2,150', 'E. M.'],
+    ['Supply company', 'Referral', 'Qualified', '$5,300', 'N. H.'],
+  ];
+  const pillCls = { Proposal: 'p-proposal', Won: 'p-won', Negotiation: 'p-neg', Qualified: 'p-qual' };
+  function renderLeads(f) {
+    document.getElementById('leads').innerHTML = leads.filter(l => f === 'all' || l[1] === f).map(l =>
+      `<tr><td>${l[0]}</td><td style="color:var(--muted)">${l[1]}</td><td><span class="pill ${pillCls[l[2]]}">${l[2]}</span></td><td>${l[3]}</td><td style="color:var(--muted)">${l[4]}</td></tr>`).join('');
+  }
+  document.querySelectorAll('#leadFilters .chip').forEach(c => c.addEventListener('click', () => {
+    document.querySelectorAll('#leadFilters .chip').forEach(x => x.classList.toggle('on', x === c));
+    renderLeads(c.dataset.f);
+  }));
+  renderLeads('all');
+
+  // SEO: checklist
+  const checks = ['Meta titles & descriptions', 'Sitemap.xml & robots.txt', 'Schema markup', 'Image optimization (WebP)', 'Mobile-first layout', 'Core Web Vitals', 'Internal linking', 'Google Search Console'];
+  document.getElementById('checklist').innerHTML = checks.map(c =>
+    `<div class="card" style="padding:12px 16px;display:flex;gap:10px;align-items:center;border-radius:14px"><span class="up">✓</span>${c}</div>`).join('');
+
+  // Ads: campaigns with pause toggles
+  const campaigns = [['Search — Services', '$40/d', 812, true], ['Performance Max', '$35/d', 604, true], ['Remarketing', '$15/d', 318, true], ['Brand search', '$10/d', 198, true], ['Display — Test', '$10/d', 0, false]];
+  function renderCampaigns() {
+    document.getElementById('campaigns').innerHTML = campaigns.map((c, i) =>
+      `<tr style="${c[3] ? '' : 'opacity:.5'}"><td><span class="dot" style="background:${c[3] ? 'var(--green)' : '#FFA866'}"></span>${c[0]}</td><td style="color:var(--muted)">${c[3] ? c[1] : 'Paused'}</td><td><b>${c[3] ? c[2] : '—'}</b></td><td><button class="switch ${c[3] ? 'on' : ''}" data-i="${i}" aria-label="Toggle ${c[0]}"></button></td></tr>`).join('');
+    const total = campaigns.reduce((s, c) => s + (c[3] ? c[2] : 0), 0);
+    document.getElementById('conv').textContent = total.toLocaleString('en-US');
+    document.querySelectorAll('#campaigns .switch').forEach(b => b.addEventListener('click', () => { campaigns[b.dataset.i][3] = !campaigns[b.dataset.i][3]; renderCampaigns(); }));
+  }
+  renderCampaigns();
+
+  // Initial view (supports #seo / #ads links)
+  const start = ['crm', 'seo', 'ads'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'crm';
+  openView(start);
+</script>
+</body>
+</html>

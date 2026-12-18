@@ -25,6 +25,12 @@ import chinawuReport from '../assets/chinawu/report.jpg';
 import hanimeliHero from '../assets/hanimeli/hero.jpg';
 import hanimeliMenu from '../assets/hanimeli/menu.jpg';
 import hanimeliSteps from '../assets/hanimeli/steps.jpg';
+import cinemaHero from '../assets/cinema/hero.jpg';
+import cinemaMovies from '../assets/cinema/movies.jpg';
+import cinemaDetail from '../assets/cinema/detail.jpg';
+import servicesCrm from '../assets/services/crm.jpg';
+import servicesSeo from '../assets/services/seo.jpg';
+import servicesAds from '../assets/services/ads.jpg';
 
 const img = (id: string) =>
   `https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2F${id}.png&w=1280&q=85`;
@@ -33,7 +39,10 @@ type Project = {
   name: string;
   category: string;
   description: string;
-  href: string;
+  /** Live site; when missing the card has no "Live Project" button. */
+  href?: string;
+  /** Button text, "Live Project" by default. */
+  linkLabel?: string;
   col1: [string, string];
   col2: string;
   /** Optional product shots shown as a row in the bottom-left slot instead of col1[1]. */
@@ -67,7 +76,9 @@ const IMAGE_SETS: { col1: [string, string]; col2: string }[] = [
 
 const PROJECT_INFO: {
   name: string;
-  href: string;
+  href?: string;
+  linkLabel?: string;
+  category?: string;
   description: string;
   images?: { col1: [string, string]; col2: string; products?: string[] };
 }[] = [
@@ -102,6 +113,18 @@ const PROJECT_INFO: {
     },
   },
   {
+    name: 'CRM, SEO & Google Ads',
+    category: 'crm · seo · google ads',
+    href: '/demo/crm-seo-ads.html',
+    linkLabel: 'View Demo',
+    description:
+      'Management of CRM panels, SEO optimization and Google Ads campaigns — growing organic traffic, leads and conversions for clients.',
+    images: {
+      col1: [servicesSeo, servicesAds],
+      col2: servicesCrm,
+    },
+  },
+  {
     name: 'Environmental & Kitchen Solutions',
     href: 'https://babil-atik-yag-v2.vercel.app/',
     description:
@@ -112,10 +135,10 @@ const PROJECT_INFO: {
     },
   },
   {
-    name: 'CRM & Order Management Panel',
+    name: 'CRM, Accounting & Order Management Panel',
     href: 'https://chinawu.vercel.app/',
     description:
-      'Admin panel for a China sourcing company to manage orders, products, customers, factories, expenses, invoices, and financial reports.',
+      'CRM and accounting panel for a China sourcing company to manage orders, products, customers, factories, expenses, invoices, and financial reports.',
     images: {
       col1: [chinawuOrders, chinawuReport],
       col2: chinawuDashboard,
@@ -134,24 +157,18 @@ const PROJECT_INFO: {
   {
     name: 'Cinema Website',
     href: 'https://park-cinema-ten.vercel.app/',
-    description: 'Watch trailers, check schedules, and book tickets easily online.',
-  },
-  {
-    name: 'Fashion-eCommerce',
-    href: 'https://maison-emil2.vercel.app/',
     description:
-      'A modern and stylish fashion e-commerce platform offering seamless shopping, elegant design, and a smooth user experience across all devices.',
-  },
-  {
-    name: 'Website Example',
-    href: 'https://sayt-az-uo8r.vercel.app/',
-    description: 'Copied for simple',
+      'Multilingual cinema website with a movie slider, filterable now-showing list, schedules, and movie detail pages with trailers.',
+    images: {
+      col1: [cinemaHero, cinemaDetail],
+      col2: cinemaMovies,
+    },
   },
 ];
 
 const PROJECTS: Project[] = PROJECT_INFO.map(({ images, ...p }, i) => ({
   ...p,
-  category: new URL(p.href).hostname,
+  category: p.category ?? (p.href ? new URL(p.href, window.location.origin).hostname : ''),
   ...(images ?? IMAGE_SETS[i % IMAGE_SETS.length]),
 }));
 
@@ -213,7 +230,7 @@ function ProjectCard({
             </div>
           </div>
           <div className="sm:pb-2 md:pb-3 shrink-0">
-            <LiveProjectButton href={project.href} />
+            {project.href && <LiveProjectButton href={project.href} label={project.linkLabel} />}
           </div>
         </div>
 
