@@ -11,7 +11,7 @@ export const PROFILE = {
   // Shown in the "Get in touch" section; leave empty to hide.
   phone: '+994 51 740 62 00',
   email: 'emilmammadovdev@gmail.com',
-  cv: 'https://portfolio-red-six-slnkj3xp5f.vercel.app/cv.pdf',
+  cv: '/cv.pdf',
   certificates: 'https://portfolio-red-six-slnkj3xp5f.vercel.app/certificates.pdf',
   socials: [
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/emil-mammadov-1156a7264' },
