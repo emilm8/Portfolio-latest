@@ -7,7 +7,7 @@ export const PROFILE = {
     'I’m Emil Mammadov, a Fullstack Web Developer passionate about building modern, functional, and user-friendly web applications. Skilled in React, Tailwind CSS, Node.js, MongoDB and PHP, I create responsive interfaces and powerful back-end systems. I love turning ideas into interactive digital experiences that are clean, efficient, and engaging. Always learning, always building.',
   skills: ['React', 'Node.js', 'HTML', 'Tailwind', 'Design', 'Photography', 'PHP', 'JavaScript', 'XML, JSON', 'jQuery'],
   whatsapp:
-    'https://wa.me/994517406200?text=Hello%20Emil!%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20get%20in%20touch.',
+    'https://wa.me/994517406200?text=Hi%20Emil!%20I%20came%20across%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20job%20opportunity%20with%20you.',
   // Shown in the "Get in touch" section; leave empty to hide.
   phone: '+994 51 740 62 00',
   email: 'emilmammadovdev@gmail.com',
